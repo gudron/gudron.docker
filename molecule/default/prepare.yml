@@ -1,0 +1,28 @@
+---
+- name: Prepare test hosts
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+    # Debian 11 (bullseye) is EOL: its packages were moved off
+    # deb.debian.org to archive.debian.org, so apt-get fails with 404
+    # on stale package URLs until the sources are switched to the archive
+    - name: Switch bullseye apt sources to archive.debian.org
+      ansible.builtin.replace:
+        path: /etc/apt/sources.list
+        regexp: 'https?://(deb\.debian\.org|security\.debian\.org)/debian'
+        replace: 'http://archive.debian.org/debian'
+      when:
+        - ansible_facts['pkg_mgr'] == 'apt'
+        - ansible_facts['distribution'] == 'Debian'
+        - ansible_facts['distribution_release'] == 'bullseye'
+
+    # molecule images do not ship gpg, which the apt_key module used by
+    # the role requires to install the repository key
+    - name: Install GnuPG required by the apt_key module
+      ansible.builtin.apt:
+        name: gnupg
+        state: present
+        update_cache: true
+      when: ansible_facts['pkg_mgr'] == 'apt'

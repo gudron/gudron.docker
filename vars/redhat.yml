@@ -1,53 +1,53 @@
 ---
-docker_kernel_min_version: '0'
-
-# https://docs.docker.com/engine/installation/linux/centos/#install-from-a-package
-# https://download.docker.com/linux/centos/7/x86_64/stable/Packages/
-# https://yum.dockerproject.org/repo/main/centos/7
+# https://docs.docker.com/engine/installation/linux/rhel/#install-from-a-package
+# https://download.docker.com/linux/rhel/<rhel_version>>/x86_64/stable/Packages/
 # or do 'yum --showduplicates list docker-engine'
 docker_versioned_pkg:
   'latest': docker-ce
-  '1.13': docker-engine-1.13.1-1.el7.centos
-  '17.03': docker-ce-17.03.2.ce-1.el7.centos
-  '17.09': docker-ce-17.09.0.ce-1.el7.centos
-  '17.12': docker-ce-17.12.1.ce-1.el7.centos
-  '18.03': docker-ce-18.03.1.ce-1.el7.centos
-  '18.06': docker-ce-18.06.2.ce-3.el7
-  '18.09': docker-ce-18.09.5-3.el7
-  'stable': docker-ce-18.09.5-3.el7
-  'edge': docker-ce-18.09.5-3.el7
+  '18.09': docker-ce-3:18.09.9-3.el7
+  '19.03': docker-ce-3:19.03.15-3.el{{ ansible_facts['distribution_major_version'] }}
+  '20.10': docker-ce-3:20.10.24-3.el{{ ansible_facts['distribution_major_version'] }}
+  '23.0': docker-ce-3:23.0.6-1.el{{ ansible_facts['distribution_major_version'] }}
+  '24.0': docker-ce-3:24.0.9-1.el{{ ansible_facts['distribution_major_version'] }}
+  '26.0': docker-ce-3:26.0.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '26.1': docker-ce-3:26.1.4-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.0': docker-ce-3:27.0.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.1': docker-ce-3:27.1.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.2': docker-ce-3:27.2.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.3': docker-ce-3:27.3.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.4': docker-ce-3:27.4.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.5': docker-ce-3:27.5.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.0': docker-ce-3:28.0.4-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.1': docker-ce-3:28.1.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.2': docker-ce-3:28.2.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.3': docker-ce-3:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  'stable': docker-ce-3:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  'edge': docker-ce-3:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
 
-docker_selinux_versioned_pkg:
-  'latest': docker-ce-selinux
-  '1.13': docker-engine-selinux-1.13.1-1.el7.centos
-  '17.03': docker-ce-selinux-17.03.2.ce-1.el7.centos
-  'stable': docker-ce-selinux-17.03.2.ce-1.el7.centos
-  'edge': docker-ce-selinux-17.03.2.ce-1.el7.centos
-
-
-docker_pkgs_use_docker_ce:
-  - name: "{{ docker_selinux_versioned_pkg[docker_selinux_version | string] }}"
-    yum_conf: "{{ docker_yum_conf }}"
-  - name: "{{ docker_versioned_pkg[docker_version | string] }}"
-    yum_conf: "{{ docker_yum_conf }}"
-
-docker_pkgs:
-  - name: "{{ docker_versioned_pkg[docker_version | string] }}"
-    yum_conf: "{{ docker_yum_conf }}"
+docker_cli_versioned_pkg:
+  'latest': docker-ce-cli
+  '18.09': docker-ce-cli-1:18.09.9-3.el7
+  '19.03': docker-ce-cli-1:19.03.15-3.el{{ ansible_facts['distribution_major_version'] }}
+  '20.10': docker-ce-cli-1:20.10.24-3.el{{ ansible_facts['distribution_major_version'] }}
+  '23.0': docker-ce-cli-1:23.0.6-1.el{{ ansible_facts['distribution_major_version'] }}
+  '24.0': docker-ce-cli-1:24.0.9-1.el{{ ansible_facts['distribution_major_version'] }}
+  '26.0': docker-ce-cli-1:26.0.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '26.1': docker-ce-cli-1:26.1.4-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.0': docker-ce-cli-1:27.0.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.1': docker-ce-cli-1:27.1.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.2': docker-ce-cli-1:27.2.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.3': docker-ce-cli-1:27.3.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.4': docker-ce-cli-1:27.4.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '27.5': docker-ce-cli-1:27.5.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.0': docker-ce-cli-1:28.0.4-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.1': docker-ce-cli-1:28.1.1-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.2': docker-ce-cli-1:28.2.2-1.el{{ ansible_facts['distribution_major_version'] }}
+  '28.3': docker-ce-cli-1:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  'stable': docker-ce-cli-1:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
+  'edge': docker-ce-cli-1:28.3.3-1.el{{ ansible_facts['distribution_major_version'] }}
 
 docker_package_info:
-  pkg_mgr: yum
-  pkgs: |-
-    {%- if docker_version is version('17.04', '<') -%}
-    {{ docker_pkgs_use_docker_ce }}
-    {%- else -%}
-    {{ docker_pkgs }}
-    {%- endif %}
-
-docker_repo_key_info:
-  pkg_key: ''
-  repo_keys: []
-
-docker_repo_info:
-  pkg_repo: ''
-  repos: []
+  enablerepo: "docker-ce"
+  pkgs:
+    - "{{ docker_cli_versioned_pkg[docker_cli_version | string] }}"
+    - "{{ docker_versioned_pkg[docker_version | string] }}"

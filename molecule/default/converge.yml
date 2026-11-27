@@ -1,0 +1,8 @@
+---
+- name: Converge gudron.docker
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: gudron.docker
